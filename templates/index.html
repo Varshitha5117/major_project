@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-width=1.0">
+    <title>Image Forgery Detection Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="container">
+        <header>
+            <h1>Image Forgery Detection</h1>
+            <p class="subtitle">AI-powered verification to determine if an image has been manipulated using deep spatial rich models.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="instructions-card glass">
+                <h2>How It Works</h2>
+                <p>This application uses a sophisticated Deep Learning pipeline (CNN + SVM) to verify the authenticity of an image.</p>
+                <ul>
+                    <li><strong>Upload:</strong> Select or drag & drop any image you want to verify.</li>
+                    <li><strong>Processing:</strong> We extract overlapping patches (128x128) and run them through our Convolutional Neural Network.</li>
+                    <li><strong>Feature Fusion:</strong> The CNN outputs are mathematically fused into a robust 400-dimensional representation.</li>
+                    <li><strong>Verification:</strong> A Support Vector Machine classifies these features and returns a verdict.</li>
+                </ul>
+                <div class="resources-note">
+                    <strong>Note for testing:</strong> 
+                    This model detects forgery by analyzing high-frequency micro-noise. If you use a highly compressed image from the internet, the noise footprint is destroyed and the model will falsely predict "Authentic". Please use the raw images from the <code>data/test_images/</code> folder for accurate testing!
+                </div>
+            </div>
+
+            <div class="upload-card glass">
+                <h2>Verify an Image</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                    <div class="upload-prompt" id="uploadPrompt">
+                        <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                        <p><strong>Click to browse</strong> or drag & drop</p>
+                        <p class="file-limits">Supports JPG, PNG, WEBP</p>
+                    </div>
+                    <div class="image-preview" id="imagePreview" style="display: none;">
+                        <img id="previewImg" src="" alt="Preview">
+                        <div class="scanner"></div>
+                        <button class="remove-btn" id="removeBtn" title="Remove image">&times;</button>
+                    </div>
+                </div>
+
+                <div class="action-area">
+                    <button class="verify-btn" id="verifyBtn" disabled>Verify Image</button>
+                </div>
+
+                <div class="result-area" id="resultArea" style="display: none;">
+                    <div id="loaderContainer" style="display: none; flex-direction: column; align-items: center;">
+                        <div class="loader" id="loader"></div>
+                        <p class="loading-text">ANALYZING SPATIAL NOISE...</p>
+                    </div>
+                    <div class="result-badge" id="resultBadge" style="display: none;">
+                        <div class="icon-container" id="resultIcon"></div>
+                        <h3 id="resultText">Authentic</h3>
+                        <p class="confidence-text">Analysis Complete</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2026 Image Forgery Detection Pipeline. Designed for Group 10 Final Project.</p>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
